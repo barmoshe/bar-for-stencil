@@ -21,6 +21,7 @@ const GITHUB = "https://github.com/barmoshe";
 // here except Fretboard was built on Stencil, and the page must not imply it).
 const NOTES = [
   "Hi Stencil team, I'm Bar.",
+  "All my work is agentic, run from my own workshop of Claude Code agents.",
   "I build production systems for clients, and agents that ship code.",
   "Full-time, or starting as a freelancer. Happy to come in.",
 ];
@@ -57,6 +58,12 @@ const STEPS = [
 ];
 
 const QUESTIONS = [
+  {
+    q: "How does he build?",
+    h: "Agentically, all of it.",
+    a: "I run my work from a workshop: one repo where Claude Code agents take a brief to a deployed system, then file and remember it in plain Markdown. Hooks hard-stop anything destructive, agents get full freedom inside one project and need my yes beyond it, only the main thread writes while cheaper models read and review, and golden tasks with an LLM judge check the workshop itself. Over a thousand decisions are on record there. Every system on this page came out of it.",
+    chip: "the workshop",
+  },
   {
     q: "Does he work with clients?",
     h: "Yes, and with their people.",
@@ -115,7 +122,7 @@ const QUESTIONS = [
 
 const PEOPLE = [
   { name: "JOOMSY", img: "place-startup.jpg", role: "Software Developer", when: "2025 to now", line: "Primary engineer at an early-stage SaaS: product, DevOps, Stripe in production.", tone: "#e6e0d3" },
-  { name: "BAR BUILDS", img: "place-cafe.jpg", role: "Freelance Full-Stack & AI Developer", when: "2026 to now", line: "Production systems for clients, built and run with their people.", tone: "#d0ff71" },
+  { name: "BAR BUILDS", img: "place-cafe.jpg", role: "Freelance Full-Stack & AI Developer", when: "2026 to now", line: "Production systems for clients, built agentically and run with their people.", tone: "#d0ff71" },
   { name: "WOCHIT", img: "place-support.jpg", role: "Customer Support Engineer", when: "2021 to 2026", line: "Support for a cloud video editor at scale, with the dev teams.", tone: "#f5aecb" },
   { name: "AFEKA", img: "place-campus.jpg", role: "B.Sc. Computer Science", when: "2020 to 2023", line: "Afeka College of Engineering, Tel Aviv.", tone: "#eceefb" },
 ];
@@ -260,9 +267,10 @@ export function StencilApp() {
             for Stencil.
           </h1>
           <p className="st-lead">
-            Full-stack and AI engineer in Tel Aviv. I build and run production systems for clients, and I&apos;m the primary
-            engineer on Joomsy, an early-stage SaaS. On Stencil I built an app and a loop of Claude Code agents that kept
-            shipping it. Full-time works, and so does starting as a freelancer.
+            Full-stack and AI engineer in Tel Aviv, and all my work is agentic: I run it from my own workshop, where Claude
+            Code agents build, ship and remember inside guardrails I wrote. That&apos;s how I build production systems for
+            clients and Joomsy, a SaaS I&apos;m the primary engineer on. On Stencil I built an app and a loop of agents that kept
+            shipping it. Full-time or freelance, both work.
           </p>
           <div className="st-composer" role="group" aria-label="A note to the Stencil team">
             <p className="st-composer-text" aria-live="off">
