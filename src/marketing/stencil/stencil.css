@@ -257,6 +257,7 @@ html.st-js .st-root [data-reveal]:not([data-in]) {
 }
 .st-send {
   position: absolute;
+  color: #fff;
   right: 14px;
   bottom: 14px;
   display: grid;

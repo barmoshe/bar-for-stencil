@@ -17,11 +17,12 @@ const POSTING = "https://jobs.ashbyhq.com/Stencil/c884cc0a-ca1e-43ef-97c9-c56d92
 const LINKEDIN = "https://www.linkedin.com/in/barmoshe/";
 const GITHUB = "https://github.com/barmoshe";
 
-const PROMPTS = [
-  "A lesson book for guitar teachers, and agents that keep improving it.",
-  "A room booking system for a clinic, on Cloudflare Workers.",
-  "AI video tools for a newsroom's editors, on their own Claude Code.",
-  "Stripe payments for a startup, from design to production.",
+// The hero box types a short note to the Stencil team (not app prompts: nothing
+// here except Fretboard was built on Stencil, and the page must not imply it).
+const NOTES = [
+  "Hi Stencil team, I'm Bar.",
+  "I build production systems for clients, and agents that ship code.",
+  "Full-time, or starting as a freelancer. Happy to come in.",
 ];
 
 const STEPS = [
@@ -57,10 +58,10 @@ const STEPS = [
 
 const QUESTIONS = [
   {
-    q: "Who has he built for?",
-    h: "Two clients, both in production.",
-    a: "A clinic runs its room bookings on a system I built, live since September 2026, and Keshet Digital's V1 newsroom uses my AI video tools and a daily digest. I sit with the owners, the staff and the editors, hand the systems over, and fix what they find.",
-    chip: "2 clients",
+    q: "Does he work with clients?",
+    h: "Yes, and with their people.",
+    a: "I build and run production systems for clients: a clinic's room bookings, a newsroom's AI video tools and daily digest, a training studio's floor screens. I sit with the owners, the staff and the editors, hand the systems over, and fix what they find.",
+    chip: "in production",
   },
   {
     q: "Has he run agents with nobody watching?",
@@ -83,13 +84,13 @@ const QUESTIONS = [
   {
     q: "Has he run a platform in production?",
     h: "A small one, end to end.",
-    a: "A clinic's booking system on Cloudflare Workers, Supabase Postgres and R2, in production since September 2026, with an MCP server for the clinic's Claude. Now moving it to Cloud Run behind the Worker, staging first. At Joomsy I'm the primary engineer, DevOps included.",
+    a: "A clinic's booking system on Cloudflare Workers, Supabase Postgres and R2, in production since September 2026, with an MCP server for the clinic's Claude. Now moving it to Cloud Run behind the Worker, staging first. On Joomsy I'm the primary engineer, DevOps included.",
     chip: "Workers · R2 · Postgres",
   },
   {
     q: "Real payments and user data?",
     h: "Both, in production.",
-    a: "At Joomsy I own the Stripe integration end to end, from design to production. On the clinic system, Claude prepares every change and a person confirms it before anything is written, and the Worker signs what it forwards to Cloud Run.",
+    a: "On Joomsy I own the Stripe integration end to end, from design to production. On the clinic system, Claude prepares every change and a person confirms it before anything is written, and the Worker signs what it forwards to Cloud Run.",
     chip: "Stripe",
   },
   {
@@ -97,6 +98,12 @@ const QUESTIONS = [
     h: "That's where I started.",
     a: "Four years as a support engineer at Wochit, answering users of a cloud video editor. Today I mentor non-technical people building their own apps with AI builders, and I sit with the clients I build for.",
     chip: "support first",
+  },
+  {
+    q: "What else is he working on?",
+    h: "Joomsy, and open source.",
+    a: "Joomsy is an early-stage SaaS where I'm the primary engineer: the product code, the DevOps under it, and Stripe payments in production. In open source, temporal-plugin runs Claude Code sub-agents as durable Temporal workflows. Creative Harness is an open Claude toolkit with skills and MCP servers. A cross-language Temporal service is listed on Temporal's Code Exchange, and entailer, a logic linter for specs, is on npm. I also mentor non-technical people building their own apps with AI builders.",
+    chip: "Joomsy · open source",
   },
   {
     q: "What would be new to him?",
@@ -107,8 +114,8 @@ const QUESTIONS = [
 ];
 
 const PEOPLE = [
-  { name: "JOOMSY", img: "place-startup.jpg", role: "Software Developer", when: "2025 to now", line: "Primary engineer at a five-person SaaS: product, DevOps, Stripe in production.", tone: "#e6e0d3" },
-  { name: "BAR BUILDS", img: "place-cafe.jpg", role: "Freelance Full-Stack & AI Developer", when: "2026 to now", line: "Two clients in production: a clinic and Keshet Digital (V1). I work with their people directly.", tone: "#d0ff71" },
+  { name: "JOOMSY", img: "place-startup.jpg", role: "Software Developer", when: "2025 to now", line: "Primary engineer at an early-stage SaaS: product, DevOps, Stripe in production.", tone: "#e6e0d3" },
+  { name: "BAR BUILDS", img: "place-cafe.jpg", role: "Freelance Full-Stack & AI Developer", when: "2026 to now", line: "Production systems for clients, built and run with their people.", tone: "#d0ff71" },
   { name: "WOCHIT", img: "place-support.jpg", role: "Customer Support Engineer", when: "2021 to 2026", line: "Support for a cloud video editor at scale, with the dev teams.", tone: "#f5aecb" },
   { name: "AFEKA", img: "place-campus.jpg", role: "B.Sc. Computer Science", when: "2020 to 2023", line: "Afeka College of Engineering, Tel Aviv.", tone: "#eceefb" },
 ];
@@ -165,7 +172,7 @@ export function StencilApp() {
   const [copied, setCopied] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const typed = useTyped(PROMPTS);
+  const typed = useTyped(NOTES);
 
   const waHref = buildWhatsAppHref("Hi Bar, I saw your page for Stencil.");
   const mailHref = buildMailtoHref("Bar Moshe, for Stencil");
@@ -253,19 +260,19 @@ export function StencilApp() {
             for Stencil.
           </h1>
           <p className="st-lead">
-            Full-stack and AI engineer in Tel Aviv, freelancing for two clients in production, a clinic and a newsroom, and
-            working with their people directly. On Stencil I built an app and a loop of Claude Code agents that kept
+            Full-stack and AI engineer in Tel Aviv. I build and run production systems for clients, and I&apos;m the primary
+            engineer on Joomsy, an early-stage SaaS. On Stencil I built an app and a loop of Claude Code agents that kept
             shipping it. Full-time works, and so does starting as a freelancer.
           </p>
-          <div className="st-composer" role="group" aria-label="What I've built">
+          <div className="st-composer" role="group" aria-label="A note to the Stencil team">
             <p className="st-composer-text" aria-live="off">
               {typed}
               <span className="st-caret" aria-hidden="true" />
             </p>
-            <span className="st-sr">{PROMPTS.join(" ")}</span>
-            <button type="button" className="st-send" onClick={() => setOpen(0)} aria-label="Open the Fretboard loop">
+            <span className="st-sr">{NOTES.join(" ")}</span>
+            <a className="st-send" href="#work" aria-label="See the work">
               <Arrow dir="up" />
-            </button>
+            </a>
           </div>
           <p className="st-fine">Tel Aviv · On-site is fine · Hebrew and English</p>
         </section>
@@ -273,7 +280,7 @@ export function StencilApp() {
         {/* the card rail: "Built on Stencil by people who know their industry" */}
         <section className="st-wrap st-rail-sec" id="work" aria-labelledby="work-h" data-reveal>
           <div className="st-rail-head">
-            <h2 id="work-h">Built by me: on Stencil, and for two clients</h2>
+            <h2 id="work-h">What I&apos;ve built and run</h2>
             <a className="st-under" href="#questions">
               What it means for this role <Arrow />
             </a>
@@ -307,6 +314,7 @@ export function StencilApp() {
             <h2 className="st-h2c" id="loop-h">
               From three words to a merged PR, in three steps
             </h2>
+            <p className="st-sub">The agent loop I built around Fretboard, my app on Stencil.</p>
             <div className="st-tabs" role="tablist" aria-label="The loop's steps">
               {STEPS.map((s, i) => (
                 <button

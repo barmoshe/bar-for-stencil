@@ -13,7 +13,8 @@ const root = dirname(fileURLToPath(import.meta.url));
 //   Note: basePath does NOT rewrite plain <a href> strings, so link the CV via
 //   `${NEXT_PUBLIC_BASE_PATH ?? ''}` (see src/marketing/stencil/StencilApp.tsx).
 const isPages = process.env.GH_PAGES === "1";
-const basePath = "/bar-for-stencil";
+// Served at the root of stencil.bar-builds.com (public/CNAME), so no basePath.
+const basePath = process.env.PAGES_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   // This app is cloned next to bar_builds, which has lockfiles higher up. Pin
@@ -22,7 +23,7 @@ const nextConfig: NextConfig = {
   ...(isPages
     ? {
         output: "export",
-        basePath,
+        ...(basePath ? { basePath } : {}),
         images: { unoptimized: true },
         env: { NEXT_PUBLIC_BASE_PATH: basePath },
       }
